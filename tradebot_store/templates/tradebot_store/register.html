@@ -1,0 +1,22 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Register | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm bg-card-dark text-white">
+                    <div class="card-body p-4 p-lg-5">
+                        <h1 class="h3 mb-4">Create Your Account</h1>
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button class="btn btn-danger w-100">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

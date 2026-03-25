@@ -1,0 +1,63 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Admin Analytics | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h1 class="h2 mb-1">Admin Analytics</h1>
+                <p class="text-secondary mb-0">Live sales, customer, subscription, and download visibility.</p>
+            </div>
+            <a href="{% url 'admin:index' %}" class="btn btn-outline-danger">Open Django Admin</a>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">Total Products</div><div class="metric-value">{{ total_products }}</div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">Customers</div><div class="metric-value">{{ total_customers }}</div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">Total Revenue</div><div class="metric-value text-success">KES {{ total_revenue }}</div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">30-Day Revenue</div><div class="metric-value text-danger">KES {{ monthly_revenue }}</div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">Pending Orders</div><div class="metric-value">{{ pending_orders }}</div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="metric-card h-100 bg-card-dark text-white"><div class="metric-label">Active Subscriptions</div><div class="metric-value">{{ active_subscriptions }}</div></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm bg-card-dark text-white h-100">
+                    <div class="card-body">
+                        <h2 class="h5 mb-3">Top Selling Products</h2>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle">
+                                <thead><tr><th>Product</th><th>Orders</th><th>Revenue</th></tr></thead>
+                                <tbody>
+                                {% for item in top_products %}
+                                  <tr>
+                                      <td>{{ item.product__title }}</td>
+                                      <td>{{ item.total_sales }}</td>
+                                      <td>KES {{ item.revenue }}</td>
+                                  </tr>
+                                {% empty %}
+                                  <tr><td colspan="3" class="text-secondary">No paid orders yet.</td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm bg-card-dark text-white h-100">
+                    <div class="card-body">
+                        <h2 class="h5 mb-3">Recent Downloads</h2>
+                        {% for item in recent_downloads %}
+                            <div class="subscription-item bg-black text-white border border-secondary mb-3">
+                                <div class="fw-semibold">{{ item.product.title }}</div>
+                                <div class="small text-light-emphasis">{{ item.user.username }} — {{ item.downloaded_at|date:'M d, Y H:i' }}</div>
+                            </div>
+                        {% empty %}
+                            <p class="text-secondary mb-0">No downloads logged yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

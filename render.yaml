@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: tradehub-pro
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn tradehub.wsgi:application
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: tradehub-pro.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://tradehub-pro.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tradehub-db
+          property: connectionString
+      - key: DATABASE_SSL_REQUIRE
+        value: "True"
+      - key: MPESA_ENV
+        value: sandbox
+      - key: PAYMENT_CONTACT_NUMBER
+        value: 0794667792
+
+databases:
+  - name: tradehub-db
+    plan: free

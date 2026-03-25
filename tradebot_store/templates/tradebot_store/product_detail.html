@@ -1,0 +1,65 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}{{ product.title }} | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <span class="badge text-bg-dark border border-success mb-3">{{ product.get_product_type_display }}</span>
+                <h1 class="display-6 fw-bold">{{ product.title }}</h1>
+                <p class="lead text-secondary">{{ product.short_description }}</p>
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}" class="img-fluid rounded-4 shadow-sm mb-4 product-detail-image">
+                {% endif %}
+                <div class="detail-block mb-4">{{ product.description|linebreaks }}</div>
+                <div class="row g-3">
+                    <div class="col-md-4"><div class="stat-box bg-card-dark text-white"><span>Win Rate</span><strong>{{ product.win_rate|default:'N/A' }}{% if product.win_rate %}%{% endif %}</strong></div></div>
+                    <div class="col-md-4"><div class="stat-box bg-card-dark text-white"><span>Drawdown</span><strong>{{ product.drawdown|default:'N/A' }}{% if product.drawdown %}%{% endif %}</strong></div></div>
+                    <div class="col-md-4"><div class="stat-box bg-card-dark text-white"><span>Markets</span><strong>{{ product.markets_supported|default:'N/A' }}</strong></div></div>
+                </div>
+                <div class="mt-4">
+                    <h2 class="h5">Performance Summary</h2>
+                    <p class="text-secondary">{{ product.performance_summary }}</p>
+                </div>
+                <div class="alert alert-warning mt-4">
+                    <strong>Risk Disclosure:</strong> {{ risk_disclosure }}
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="purchase-panel p-4 shadow-sm bg-card-dark text-white">
+                    <div class="small text-uppercase text-light-emphasis mb-2">Purchase Options</div>
+                    <div class="display-6 fw-bold mb-2 text-success">KES {{ product.price }}</div>
+                    {% if product.billing_type == 'subscription' and product.monthly_price %}
+                        <p class="text-light-emphasis">Subscription available from <strong>KES {{ product.monthly_price }}/month</strong>.</p>
+                    {% endif %}
+                    <p class="small text-light-emphasis mb-3">Checkout is configured for M-Pesa STK Push. Payment contact number shown to buyers: {{ payment_contact_number }}</p>
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'checkout' product.slug %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Buyer Phone Number</label>
+                                {{ checkout_form.phone_number }}
+                                {% if checkout_form.phone_number.help_text %}
+                                    <div class="form-text text-light-emphasis">{{ checkout_form.phone_number.help_text }}</div>
+                                {% endif %}
+                                {% if checkout_form.phone_number.errors %}
+                                    <div class="text-danger small mt-1">{{ checkout_form.phone_number.errors|join:', ' }}</div>
+                                {% endif %}
+                            </div>
+                            <button type="submit" class="btn btn-success w-100 btn-lg">Pay with M-Pesa</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={% url 'product_detail' product.slug %}" class="btn btn-danger w-100 btn-lg">Login to Purchase</a>
+                    {% endif %}
+                    <hr>
+                    <ul class="small text-light-emphasis mb-0 ps-3">
+                        <li>Webhook verifies payment before access is granted</li>
+                        <li>License key is generated automatically after successful payment</li>
+                        <li>Buyer dashboard unlocks downloads for paid products</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

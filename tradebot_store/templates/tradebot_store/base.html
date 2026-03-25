@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TradeHub Pro{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'tradebot_store/css/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top glass-nav border-bottom border-danger-subtle">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="{% url 'home' %}">TradeHub Pro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Marketplace</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                    {% if user.is_staff %}
+                    <li class="nav-item"><a class="nav-link text-success" href="{% url 'admin_analytics' %}">Analytics</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger" href="{% url 'admin:index' %}">Admin</a></li>
+                    {% endif %}
+                </ul>
+                <div class="d-flex gap-2 align-items-center">
+                    {% if user.is_authenticated %}
+                        <span class="small text-light-emphasis d-none d-lg-inline">Hi, {{ user.username }}</span>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-sm">Dashboard</a>
+                        <a href="{% url 'logout' %}" class="btn btn-success btn-sm">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">Login</a>
+                        <a href="{% url 'register' %}" class="btn btn-danger btn-sm">Get Started</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="py-5 mt-5 border-top footer-dark">
+        <div class="container d-flex flex-column flex-lg-row justify-content-between gap-3">
+            <div>
+                <h5>TradeHub Pro</h5>
+                <p class="mb-0 text-light-emphasis">Sell trading bots, indicators, and premium automation tools through a secure storefront.</p>
+            </div>
+            <div>
+                <small class="text-light-emphasis">Risk disclosure: Trading software is risky and can result in partial or total loss of capital. Past performance does not guarantee future results.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'tradebot_store/js/main.js' %}"></script>
+</body>
+</html>

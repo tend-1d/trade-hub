@@ -1,0 +1,34 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Contact | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <h1 class="h2 mb-3">Contact Sales</h1>
+                <p class="text-secondary">Use this page for pre-sales inquiries, partnership requests, or support questions about your automation tools.</p>
+                <div class="info-tile mt-4 bg-card-dark text-white border border-secondary">
+                    <h2 class="h5">Live setup included</h2>
+                    <ul class="mb-0 text-light-emphasis">
+                        <li>M-Pesa STK Push checkout</li>
+                        <li>Webhook payment verification</li>
+                        <li>License keys and buyer downloads</li>
+                        <li>Admin analytics and sales reports</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm bg-card-dark text-white">
+                    <div class="card-body p-4 p-lg-5">
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button class="btn btn-danger" type="submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

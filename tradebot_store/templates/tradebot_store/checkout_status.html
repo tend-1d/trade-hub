@@ -1,0 +1,31 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Checkout Status | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm bg-card-dark text-white">
+                    <div class="card-body p-4 p-lg-5">
+                        <h1 class="h3 mb-3">M-Pesa Checkout Status</h1>
+                        <p class="text-light-emphasis">If your payment is still pending, complete the prompt on your phone and refresh this page after a few seconds.</p>
+                        <div class="alert {% if checkout.status == 'success' %}alert-success{% elif checkout.status == 'failed' %}alert-danger{% else %}alert-info{% endif %}">
+                            <strong>Status:</strong> {{ checkout.status|title }}<br>
+                            <strong>Product:</strong> {{ checkout.product.title }}<br>
+                            <strong>Phone:</strong> {{ checkout.phone_number }}<br>
+                            <strong>Amount:</strong> KES {{ checkout.amount }}<br>
+                            <strong>Description:</strong> {{ checkout.result_desc|default:'Awaiting callback confirmation' }}
+                            {% if checkout.mpesa_receipt_number %}<br><strong>M-Pesa Receipt:</strong> {{ checkout.mpesa_receipt_number }}{% endif %}
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="" class="btn btn-danger">Refresh Status</a>
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-light">Go to Dashboard</a>
+                            <a href="{% url 'product_detail' checkout.product.slug %}" class="btn btn-success">Back to Product</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

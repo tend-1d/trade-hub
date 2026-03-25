@@ -1,0 +1,64 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Marketplace | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h1 class="h2 mb-1">Marketplace</h1>
+                <p class="text-secondary mb-0">Browse bots, indicators, and premium trading software.</p>
+            </div>
+        </div>
+        <form class="row g-3 mb-4" method="get">
+            <div class="col-md-8">
+                <input type="text" class="form-control" name="q" placeholder="Search products..." value="{{ query }}">
+            </div>
+            <div class="col-md-3">
+                <select name="type" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="bot" {% if kind == 'bot' %}selected{% endif %}>Trading Bot</option>
+                    <option value="software" {% if kind == 'software' %}selected{% endif %}>Automated Software</option>
+                    <option value="indicator" {% if kind == 'indicator' %}selected{% endif %}>Indicator</option>
+                    <option value="service" {% if kind == 'service' %}selected{% endif %}>Managed Service</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-grid">
+                <button class="btn btn-danger" type="submit">Go</button>
+            </div>
+        </form>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card h-100 border-0 shadow-sm bg-card-dark text-white">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top product-thumb" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="product-thumb product-thumb-fallback d-flex align-items-center justify-content-center">
+                            <span class="display-6">📊</span>
+                        </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge text-bg-secondary align-self-start mb-3">{{ product.get_billing_type_display }}</span>
+                        <h2 class="h5">{{ product.title }}</h2>
+                        <p class="text-light-emphasis">{{ product.short_description }}</p>
+                        <div class="small text-light-emphasis mb-4">{{ product.performance_summary|truncatechars:120 }}</div>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>KES {{ product.price }}</strong>
+                                {% if product.billing_type == 'subscription' and product.monthly_price %}
+                                <div class="small text-light-emphasis">or KES {{ product.monthly_price }}/mo</div>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-success">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><div class="alert alert-warning">No matching products were found.</div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

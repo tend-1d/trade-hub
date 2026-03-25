@@ -1,0 +1,135 @@
+:root {
+    --bg-dark: #050505;
+    --bg-deep: #0e0e0e;
+    --accent-red: #dc3545;
+    --accent-green: #198754;
+    --muted: #b8b8b8;
+}
+
+body {
+    background:
+        linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.92)),
+        radial-gradient(circle at top right, rgba(220,53,69,0.18), transparent 28%),
+        linear-gradient(135deg, var(--bg-dark), var(--bg-deep));
+    color: #f8f9fa;
+}
+
+.glass-nav {
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(14px);
+}
+
+.hero-section {
+    background:
+        radial-gradient(circle at top right, rgba(220,53,69,0.22), transparent 30%),
+        radial-gradient(circle at left bottom, rgba(25,135,84,0.18), transparent 28%),
+        linear-gradient(135deg, #070707, #101010);
+    color: white;
+}
+
+.hero-card, .purchase-panel, .info-tile, .stat-box, .metric-card {
+    border-radius: 20px;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    height: 100%;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: #ced4da;
+}
+
+.metric-value {
+    font-weight: 700;
+    margin-top: 0.4rem;
+}
+
+.product-card {
+    border-radius: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.info-tile, .purchase-panel, .stat-box {
+    padding: 1.25rem;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.detail-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 1.25rem;
+}
+
+.footer-dark {
+    background: #060606;
+    color: white;
+}
+
+.subscription-item {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+}
+
+form p {
+    margin-bottom: 1rem;
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #343a40;
+    background: #101010;
+    color: #fff;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.py-lg-6 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.bg-card-dark {
+    background: linear-gradient(180deg, rgba(18,18,18,0.98), rgba(8,8,8,0.98)) !important;
+}
+
+.product-thumb {
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-thumb-fallback {
+    height: 220px;
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        linear-gradient(135deg, #101010, #1b1b1b);
+    color: #fff;
+}
+
+.product-detail-image {
+    max-height: 420px;
+    object-fit: cover;
+    width: 100%;
+}
+
+table td, table th {
+    vertical-align: middle;
+}

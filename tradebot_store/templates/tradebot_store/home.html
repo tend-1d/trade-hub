@@ -1,0 +1,83 @@
+{% extends 'tradebot_store/base.html' %}
+{% block title %}Home | TradeHub Pro{% endblock %}
+{% block content %}
+<section class="hero-section py-5 py-lg-6">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge rounded-pill text-bg-success mb-3">Live marketplace</span>
+                <h1 class="display-5 fw-bold mb-3">Sell trading bots, indicators, and automated software with real checkout logic.</h1>
+                <p class="lead text-light-emphasis">Built for a black, red, green, and white trading theme. Buyers can register, purchase through M-Pesa, receive license keys, and download paid products from their dashboard.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'product_list' %}" class="btn btn-danger btn-lg">Browse Products</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg">Open Dashboard</a>
+                    {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg">Create Account</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-card p-4 h-100">
+                    <h2 class="h4 mb-3">Platform highlights</h2>
+                    <div class="row g-3">
+                        <div class="col-sm-6"><div class="metric-card"><div class="metric-label">Payment contact</div><div class="metric-value">{{ payment_contact_number }}</div></div></div>
+                        <div class="col-sm-6"><div class="metric-card"><div class="metric-label">Real checkout flow</div><div class="metric-value text-success">M-Pesa STK Push</div></div></div>
+                        <div class="col-sm-6"><div class="metric-card"><div class="metric-label">Buyer access</div><div class="metric-value">License keys + downloads</div></div></div>
+                        <div class="col-sm-6"><div class="metric-card"><div class="metric-label">Admin visibility</div><div class="metric-value text-danger">Analytics + reports</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h2 class="h3 mb-1">Featured Products</h2>
+                <p class="text-secondary mb-0">Professional trading tools with customer-facing risk disclosures.</p>
+            </div>
+            <a href="{% url 'product_list' %}" class="btn btn-outline-danger">View All</a>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products|default:latest_products %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card h-100 border-0 shadow-sm bg-card-dark text-white">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top product-thumb" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="product-thumb product-thumb-fallback d-flex align-items-center justify-content-center">
+                            <span class="display-6">📊</span>
+                        </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge text-bg-dark border border-success">{{ product.get_product_type_display }}</span>
+                            {% if product.billing_type == 'subscription' %}
+                            <span class="badge text-bg-danger">Subscription</span>
+                            {% endif %}
+                        </div>
+                        <h3 class="h5">{{ product.title }}</h3>
+                        <p class="text-light-emphasis">{{ product.short_description }}</p>
+                        <div class="small text-light-emphasis mb-3">{{ product.performance_summary|truncatechars:120 }}</div>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>KES {{ product.price }}</strong>
+                                {% if product.billing_type == 'subscription' and product.monthly_price %}
+                                <div class="small text-light-emphasis">KES {{ product.monthly_price }}/mo</div>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-success">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><div class="alert alert-warning">No products have been added yet.</div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
